@@ -163,6 +163,8 @@
     <!-- SettingActivity -->
     <string name="settings">Settings</string>
     <string name="settings_of_accuracy">Accuracy</string>
+    <string name="random_accuracy">Random accuracy</string>
+    <string name="random_accuracy_summary">Tap to pick a value from 1 to 10 m</string>
     <string name="preference_category_general">General</string>
     <string name="enter_valid_input">Enter a valid number</string>
     <string name="delete_favorite_item">Delete favorite</string>

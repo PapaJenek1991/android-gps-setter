@@ -225,6 +225,15 @@ class ActivitySettings : AppCompatActivity() {
                     true
                 }
             }
+
+            findPreference<Preference>("accuracy_random")?.setOnPreferenceClickListener {
+                findPreference<EditTextPreference>("accuracy_level")?.let { field ->
+                    val value = (1..10).random().toString()
+                    field.text = value // saves through the data store to PrefManager
+                    field.summary = "$value m"
+                }
+                true
+            }
         }
 
         private fun getCommaReplacerTextWatcher(editText: EditText): TextWatcher {
