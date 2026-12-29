@@ -26,6 +26,7 @@ object LocationHook {
     @Volatile var newlat: Double = 45.0000
     @Volatile var newlng: Double = 0.0000
     @Volatile private var accuracy: Float = 10.0f
+    @Volatile private var randomAccuracy = false
     // motion for route playback; defaults mean static (no speed, bearing from the real fix)
     @Volatile private var newAlt: Double = 0.0
     @Volatile private var newSpeed: Float = 0f
@@ -81,7 +82,13 @@ object LocationHook {
             val (dLat, dLng) = GeoOffset.jitter(lat, settings.jitterMeters.toDouble(), rand.nextDouble(), rand.nextDouble())
             newlat = lat + dLat
             newlng = settings.getLng + dLng
-            accuracy = settings.accuracy?.toFloatOrNull()?.takeIf { it > 0f } ?: 10.0f
+            randomAccuracy = settings.isRandomAccuracy
+            accuracy = if (randomAccuracy) {
+                // seeded by the half-second, so every hooked process reports the same value
+                kotlin.random.Random(System.currentTimeMillis() / 500).nextInt(1, 11).toFloat()
+            } else {
+                settings.accuracy?.toFloatOrNull()?.takeIf { it > 0f } ?: 10.0f
+            }
             newAlt = settings.altitude
             newSpeed = settings.speed
             newBearing = settings.bearing
@@ -284,7 +291,7 @@ object LocationHook {
 
                     val now = SystemClock.elapsedRealtime()
                     // If a fix was reported in the last 900ms (e.g. from real GPS), avoid duplicate bursts
-                    if (now - lastGpsReportTime < 900) continue
+                    if (now - lastGpsReportTime < if (randomAccuracy) 400 else 900) continue
 
                     // Never generate fake fixes during an active emergency call/SMS
                     val inEmerg = providerManagers.values.any { inEmergency(emergencyField?.get(it)) }

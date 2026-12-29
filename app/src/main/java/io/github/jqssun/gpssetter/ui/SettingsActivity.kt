@@ -50,6 +50,7 @@ class ActivitySettings : AppCompatActivity() {
         override fun getBoolean(key: String?, defValue: Boolean): Boolean {
             return when (key) {
                 "system_hooked" -> PrefManager.isSystemHooked
+                "random_accuracy" -> PrefManager.isRandomAccuracy
                 "update_disabled" -> PrefManager.isUpdateDisabled
                 "joystick_enabled" -> PrefManager.isJoystickEnabled
                 else -> throw IllegalArgumentException("Invalid key $key")
@@ -59,6 +60,7 @@ class ActivitySettings : AppCompatActivity() {
         override fun putBoolean(key: String?, value: Boolean) {
             return when (key) {
                 "system_hooked" -> PrefManager.isSystemHooked = value
+                "random_accuracy" -> PrefManager.isRandomAccuracy = value
                 "update_disabled" -> PrefManager.isUpdateDisabled = value
                 "joystick_enabled" -> PrefManager.isJoystickEnabled = value
                 else -> throw IllegalArgumentException("Invalid key $key")
@@ -224,15 +226,6 @@ class ActivitySettings : AppCompatActivity() {
                     }
                     true
                 }
-            }
-
-            findPreference<Preference>("accuracy_random")?.setOnPreferenceClickListener {
-                findPreference<EditTextPreference>("accuracy_level")?.let { field ->
-                    val value = (1..10).random().toString()
-                    field.text = value // saves through the data store to PrefManager
-                    field.summary = "$value m"
-                }
-                true
             }
         }
 

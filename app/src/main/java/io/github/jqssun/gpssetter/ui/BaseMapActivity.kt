@@ -343,7 +343,7 @@ abstract class BaseMapActivity: AppCompatActivity() {
         val here = live && abs(PrefManager.getLat - lat) < 1e-7 && abs(PrefManager.getLng - lon) < 1e-7
         val b = binding
         b.coords.text = coordText()
-        b.spoofStatus.text = getString(if (live) R.string.spoof_live else R.string.spoof_idle, PrefManager.accuracy ?: "10")
+        b.spoofStatus.text = getString(if (live) R.string.spoof_live else R.string.spoof_idle, if (PrefManager.isRandomAccuracy) "1–10" else PrefManager.accuracy ?: "10")
         b.spoofDot.backgroundTintList = android.content.res.ColorStateList.valueOf(
             getColor(if (live) R.color.status_ok else R.color.glass_ink_dim)
         )

@@ -35,6 +35,7 @@ object PrefManager   {
     private const val RANDOM_POSITION = "random_position" // legacy on/off (= 25 m); read only to migrate
     private const val JITTER = "jitter_m"                 // Float metres, 0 = exact point
     private const val ACCURACY_SETTING = "accuracy_level"
+    private const val RANDOM_ACCURACY = "random_accuracy"
     private const val MAP_TYPE = "map_type"
     private const val DARK_THEME = "dark_theme"
     private const val DISABLE_UPDATE = "update_disabled"
@@ -112,6 +113,7 @@ object PrefManager   {
             .putBoolean(HOOKED_SYSTEM, isSystemHooked)
             .putFloat(JITTER, jitterMeters)
             .putString(ACCURACY_SETTING, accuracy)
+            .putBoolean(RANDOM_ACCURACY, isRandomAccuracy)
             .putLong(ALTITUDE, altitude.toRawBits())
             .putFloat(SPEED, speed)
             .putFloat(BEARING, bearing)
@@ -222,6 +224,10 @@ object PrefManager   {
     var accuracy : String?
         get() = pref.getString(ACCURACY_SETTING,"10")
         set(value) { pref.edit().putString(ACCURACY_SETTING,value).apply()}
+
+    var isRandomAccuracy: Boolean
+        get() = pref.getBoolean(RANDOM_ACCURACY, false)
+        set(value) = pref.edit().putBoolean(RANDOM_ACCURACY, value).apply()
 
     var mapType : Int
         get() = pref.getInt(MAP_TYPE,1)

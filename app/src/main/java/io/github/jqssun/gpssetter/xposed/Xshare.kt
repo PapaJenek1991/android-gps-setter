@@ -63,6 +63,9 @@ class Xshare(private val prefs: SharedPreferences, private val open: (() -> Inpu
     val accuracy : String?
     get() = s("accuracy_level") ?: prefs.getString("accuracy_level","10")
 
+    val isRandomAccuracy: Boolean
+    get() = s("random_accuracy")?.toBooleanStrictOrNull() ?: prefs.getBoolean("random_accuracy", false)
+
     // motion for route playback (defaults mean "static": no speed, bearing from the real fix)
     val altitude: Double
     get() = Double.fromBits(s("altitude_d")?.toLongOrNull() ?: prefs.getLong("altitude_d", (0.0).toRawBits()))
